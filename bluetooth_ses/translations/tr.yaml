@@ -1,0 +1,4 @@
+configuration:
+  gunluk_seviyesi:
+    name: Günlük seviyesi
+    description: Sorun ararken "debug" seçin. Diğer bütün ayarlar uygulamanın kendi arayüzündedir.

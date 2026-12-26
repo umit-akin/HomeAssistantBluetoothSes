@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+DEVAM_NOTLARI.md
+DENETIM_NOTLARI.md

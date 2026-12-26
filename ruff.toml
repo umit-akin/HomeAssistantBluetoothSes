@@ -1,0 +1,9 @@
+line-length = 110
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "B", "W"]
+ignore = ["E731"]
+
+[lint.per-file-ignores]
+"**/bluez.py" = ["F821"]  # D-Bus imzaları (dbus-fast)

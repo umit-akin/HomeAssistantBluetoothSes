@@ -1,0 +1,4 @@
+configuration:
+  gunluk_seviyesi:
+    name: Log level
+    description: Choose "debug" when troubleshooting. All other settings are in the app's own interface.

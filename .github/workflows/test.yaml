@@ -1,0 +1,18 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r bluetooth_ses/requirements.txt pytest ruff
+      - run: ruff check .
+      - run: python -m pytest -q testler
+      - run: docker build --build-arg BUILD_FROM=ghcr.io/home-assistant/base:3.23 bluetooth_ses

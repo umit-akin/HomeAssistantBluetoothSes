@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth Ses</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <div class="baslik">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.88 16.29 11 18.17v-3.76zM11 5.83l1.88 1.88L11 9.58zM15.71 7.71 10 2H9v7.58L4.41 5 3 6.41 8.59 12 3 17.58 4.41 19 9 14.41V22h1l5.71-5.71-4.3-4.29zM19.53 6.71l-1.26 1.26a8.9 8.9 0 0 1 .01 8.07l1.2 1.2A10.4 10.4 0 0 0 21 11.91c0-1.92-.55-3.68-1.47-5.2m-5.29 5.3 2.32 2.32a7 7 0 0 0 .01-4.64z"/></svg>
+    <h1>Bluetooth Ses</h1>
+  </div>
+  <div id="rozetler" class="rozetler"></div>
+</header>
+<div id="bildirim" role="status" aria-live="polite" hidden></div>
+<main>
+  <section class="kart" id="k-cihazlar">
+    <div class="kart-bas"><h2 data-m="cihazlarim"></h2></div>
+    <div id="cihazlar" class="liste"></div>
+  </section>
+  <section class="kart" id="k-ekle">
+    <div class="kart-bas"><h2 data-m="cihaz_ekle"></h2><button id="tara" class="ana"></button></div>
+    <p class="ipucu" data-m="ekle_ipucu"></p>
+    <div id="cubuk" class="cubuk" hidden><i></i></div>
+    <div id="bulunan" class="liste"></div>
+    <label class="secenek"><input type="checkbox" id="hepsi"><span data-m="hepsini_goster"></span></label>
+  </section>
+  <section class="kart" id="k-cikis">
+    <div class="kart-bas"><h2 data-m="ses_cikislari"></h2><button id="otomatik-cikis" class="duz" data-m="sisteme_birak"></button></div>
+    <p class="ipucu" data-m="cikis_ipucu"></p>
+    <div id="cikislar" class="liste"></div>
+  </section>
+  <section class="kart" id="k-uygulama">
+    <div class="kart-bas"><h2 data-m="uygulamalar"></h2></div>
+    <p class="ipucu" data-m="uygulama_ipucu"></p>
+    <div id="uygulamalar" class="liste"></div>
+    <h3 data-m="calan_sesler"></h3>
+    <div id="akislar" class="liste"></div>
+  </section>
+  <details class="kart gelistirici" id="k-gelistirici">
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7m7.43-2.53a7.8 7.8 0 0 0 0-1.94l2.11-1.63a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.37-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.63a7.8 7.8 0 0 0 0 1.94l-2.11 1.66a.5.5 0 0 0-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65a7 7 0 0 0 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64z"/></svg>
+      <h2 data-m="gelistirici"></h2>
+    </summary>
+    <div class="ayarlar">
+      <label><span data-m="adaptor"></span><select id="a-adaptor"></select></label>
+      <label><span data-m="tekrar"></span><select id="a-tekrar"></select></label>
+      <label><span data-m="dil"></span><select id="a-dil"><option value="" data-m="otomatik"></option><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+      <label class="secenek"><input type="checkbox" id="a-mqtt"><span data-m="mqtt_ac"></span></label>
+    </div>
+    <dl id="bilgi" class="bilgi"></dl>
+    <div class="dugmeler">
+      <button id="b-ses" data-m="ses_yeniden"></button>
+      <button id="b-bt"></button>
+      <button id="b-tani" data-m="tani_indir"></button>
+      <button id="b-kopyala" data-m="gunluk_kopyala"></button>
+    </div>
+    <h3 data-m="gunluk"></h3>
+    <pre id="gunluk" tabindex="0"></pre>
+    <p class="ipucu"><span data-m="gelistiren"></span> <a href="https://github.com/umit-akin/HomeAssistantBluetoothSes" target="_blank" rel="noopener noreferrer">github.com/umit-akin/HomeAssistantBluetoothSes</a></p>
+  </details>
+</main>
+<dialog id="onay">
+  <form method="dialog">
+    <h2 id="onay-baslik"></h2>
+    <p id="onay-metin"></p>
+    <input id="onay-girdi" maxlength="60" hidden>
+    <div class="dugmeler"><button value="hayir" data-m="vazgec"></button><button value="evet" class="ana" id="onay-evet"></button></div>
+  </form>
+</dialog>
+<script src="metin.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
