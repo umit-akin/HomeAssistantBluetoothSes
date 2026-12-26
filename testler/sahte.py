@@ -211,7 +211,7 @@ class SahteSupervisor:
 
 def kur(klasor):
     ses = SahteSes()
-    y = Yonetici(Depo(str(pathlib.Path(klasor) / "ayarlar.json")), ses, SahteSupervisor(), "0.9.0")
+    y = Yonetici(Depo(str(pathlib.Path(klasor) / "ayarlar.json")), ses, SahteSupervisor(), "0.9.1")
     y.bluez = SahteBluez(ses, y.degisti)
     return y
 

@@ -32,7 +32,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--ana);flex:none}
 @keyframes git{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 @media(prefers-reduced-motion:reduce){.cubuk i{animation:none;width:100%}}
 summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary svg{width:22px;fill:var(--soluk)}
-.ayarlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;align-items:end}.ayarlar label:not(.secenek){display:grid;gap:4px;font-size:13px;color:var(--soluk)}
+.ayarlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;align-items:end}.ayarlar label{min-width:0}.ayarlar select{width:100%}.ayarlar label:not(.secenek){display:grid;gap:4px;font-size:13px;color:var(--soluk)}
 .bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:0}.bilgi dt{font-size:12.5px;color:var(--soluk)}.bilgi dd{margin:0;overflow-wrap:anywhere}
 pre{margin:0;max-height:260px;overflow:auto;background:var(--zemin);border:1px solid var(--cizgi);border-radius:9px;padding:10px;font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 #bildirim{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,560px);background:#22272e;color:#fff;border-radius:10px;padding:11px 16px;z-index:5;box-shadow:0 6px 24px #0006}

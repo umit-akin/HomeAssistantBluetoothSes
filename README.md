@@ -1,7 +1,7 @@
 # Bluetooth Ses · Home Assistant
 
 [![Depoyu Home Assistant'a ekle](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fumit-akin%2FHomeAssistantBluetoothSes)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.9.0%20deneme-0277bd) ![Mimari](https://img.shields.io/badge/mimari-aarch64%20%7C%20amd64-555) ![Lisans](https://img.shields.io/badge/lisans-MIT-2e7d32)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.9.1%20deneme-0277bd) ![Mimari](https://img.shields.io/badge/mimari-aarch64%20%7C%20amd64-555) ![Lisans](https://img.shields.io/badge/lisans-MIT-2e7d32)
 
 <img src="bluetooth_ses/icon.png" align="right" width="96" alt="Bluetooth Ses simgesi">
 

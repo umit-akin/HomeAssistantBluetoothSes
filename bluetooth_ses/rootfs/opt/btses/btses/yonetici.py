@@ -114,12 +114,13 @@ class Yonetici:
                 await self.ses.akis_tasi(akis["id"], hedef)
                 LOG.info("%s sesi %s çıkışına yönlendirildi", slug, hedef)
                 tasindi = True
-                donen.add(slug)
+                if slug not in kurallar:
+                    donen.add(slug)
             except Hata as hata:
                 self._tasima_hatasi[akis["id"]] = time.monotonic()
                 LOG.warning("%s sesi taşınamadı: %s", slug, hata)
-        if donen & set(birakilan):
-            self.depo.yaz(birakilan=[s for s in birakilan if s not in donen])
+        if donen:  # taşıma sürerken değişmiş olabilir, güncel liste süzülür
+            self.depo.yaz(birakilan=[s for s in self.depo["birakilan"] if s not in donen])
         if tasindi:
             await self.ses.tazele()
 

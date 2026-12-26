@@ -211,6 +211,30 @@ async def test_yonlendirme(tmp_path):
     assert y.depo["birakilan"] == []  # zaten varsayılandaydı
     await y.ses.akis_tasi(vlc, y.ses.durum["cikislar"][0]["ad"])  # sonra karışılmaz
     assert (await nerede())[vlc] != sink_adi(SALON)
+    # Bir akış taşınırken başka uygulamanın kuralı silinirse o kayıt kaybolmaz.
+    for slug in ("core_vlc", "ma"):
+        await y.kural_yaz(slug, sink_adi(KULAKLIK, "handsfree_head_unit"))
+    await y.durum()
+    await y.kurallari_uygula()
+    asil = y.ses.akis_tasi
+
+    async def tasirken_sil(*arg):
+        y.ses.akis_tasi = asil
+        await y.kural_yaz("ma", None)
+        await asil(*arg)
+
+    await y.kural_yaz("core_vlc", None)
+    y.ses.akis_tasi = tasirken_sil
+    await y.durum()
+    await y.kurallari_uygula()
+    assert y.depo["birakilan"] == ["ma"]
+    await y.kurallari_uygula()
+    assert y.depo["birakilan"] == [] and (await nerede())[ma] == y.ses.durum["varsayilan"]
+    # Kuralla taşınırken kuralı silinen uygulama da sonradan geri döner.
+    await y.kural_yaz("ma", sink_adi(KULAKLIK, "handsfree_head_unit"))
+    y.ses.akis_tasi = tasirken_sil
+    await y.kurallari_uygula()
+    assert y.depo["birakilan"] == ["ma"]
     for slug, cikis in (("yok", ""), ("ma", "uydurma")):
         with pytest.raises(Hata):
             await y.kural_yaz(slug, cikis)

@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 0.9.1
+
+- Geliştirici kartında Bluetooth adaptörü kutusunun yandaki kutunun altına taşması düzeltildi
+- Aynı anda iki uygulamanın hoparlör seçimi kaldırılınca birinin sesinin eski hoparlörde kalabilmesi düzeltildi
+
 ## 0.9.0
 
 İlk herkese açık deneme sürümü.
